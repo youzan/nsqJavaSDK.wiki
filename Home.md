@@ -1,0 +1,18 @@
+Welcome to the nsqJavaSDK wiki!
+## User Guide
+NSQ client Java SDK offers NSQ message producer and consumer to communicate with nsq servers, including nsq.io and its HA-version by youzan. Besides supporting a subset(DPUB exclude) of commands described in [NSQ tcp SPEC](nsq.io/clients/tcp_protocol_spec.html), commands including PUBTRACE, SUBORDER, PUB_EXT originated from youzan nsq are implemented.
+
+*This wiki is under construction*
+
+### New in 2.4.2-SNAPSHOT
+Note worthy:
+MPUB implemented in 2.4.2
+
+Use cases: 
+some use case for message producer(publish) & consumer(subscribe) scenarios.
+
+* [Basic message publish](http://gitlab.qima-inc.com/paas/nsq-client-java/blob/master/src/test/java/it/youzan/nsq/client/ITProducer.java)
+* [Basic message consumption](http://gitlab.qima-inc.com/paas/nsq-client-java/blob/master/src/test/java/it/youzan/nsq/client/ITConsumer.java) 
+* [Ordered message publish, youzan nsq needed](http://gitlab.qima-inc.com/paas/nsq-client-java/blob/master/src/test/java/it/youzan/nsq/client/ITProducerOrdered.java)
+* [Ordered message consumption, youzan nsq needed](http://gitlab.qima-inc.com/paas/nsq-client-java/blob/master/src/test/java/it/youzan/nsq/client/ITConsumerOrdered.java)
+* [Extension message publsh, youzan nsq need](http://gitlab.qima-inc.com/paas/nsq-client-java/blob/master/src/test/java/it/youzan/nsq/client/ITProducerExt.java)
