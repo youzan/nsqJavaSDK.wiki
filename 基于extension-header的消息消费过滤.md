@@ -4,6 +4,7 @@ SDK2.4.2开始提供基于拓展消息头键值对的消息消费过滤。SDK在
 
 ## Usage
 消息过滤通过NSQConfig开启。用户通过NSQConfig.setConsumeMessageFilter(String, String);
+
     NSQConfig config = new NSQConfig("BaseConsumer");
     config.setLookupAddresses(props.getProperty("lookup-addresses"));
     //目前仅支持完全匹配(equals)
