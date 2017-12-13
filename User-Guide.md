@@ -45,20 +45,19 @@ NSQ SDK 配置相关的参数基本都放在NSQConfig。此处列出在使用时
   expectedRdy的增长/衰减策略。一般情况下无需修改。
 
 * consume message filter, consume message filter mode  
-  消息消费过滤配置，参考\[基于extension header的消息消费过滤\]\(基于extension header的消息消费过滤.md\)
+  消息消费过滤配置，参考[基于消息拓展头key过滤](https://github.com/youzan/nsqJavaSDK/wiki/%E5%9F%BA%E4%BA%8E%E6%B6%88%E6%81%AF%E6%8B%93%E5%B1%95%E5%A4%B4key%E8%BF%87%E6%BB%A4)
 
 ### Producer
 
 * producer connection pool size（30）
-  Producer单个topic/partition的连接池大小。Producer维持一个基于topic/partition的连接池，默认值为30。可以理解为producer中，往某topic下的某partition的TCP连接数，最大为30个。高并发场景的业务方请更具并发量调整该数值。通过NSQConfig.setConnectionPoolSize\(int\)设置
-* min idle connection size for producer \(2\)
-  Producer通过Producer.start\(String...topics\)初始化时，初始化相应topic连接池的连接数目，同时该值决定连接池空闲时所能够保留的连接数。默认值为2，通过NSQConfig.MinIdleConnectionForProducer\(int\)设置。
-* publish retry \(3\)
-  发送的重试次数，默认值为3次。通过NSQConfig.setPublishRetry\(int\)指定，最大值为6。
-* blockWhenBorrowConnection \(true\)  
+  Producer单个topic/partition的连接池大小。Producer维持一个基于topic/partition的连接池，默认值为30。可以理解为producer中，往某topic下的某partition的TCP连接数，最大为30个。高并发场景的业务方请更具并发量调整该数值。通过NSQConfig.setConnectionPoolSize(int)设置
+* min idle connection size for producer (2)
+  Producer通过Producer.start(String...topics)初始化时，初始化相应topic连接池的连接数目，同时该值决定连接池空闲时所能够保留的连接数。默认值为2，通过NSQConfig.MinIdleConnectionForProducer(int)设置。
+* publish retry (3)
+  发送的重试次数，默认值为3次。通过NSQConfig.setPublishRetry(int)指定，最大值为6。
+* blockWhenBorrowConnection (true)
   当producer当前连接池已空时，后续publish请求是否阻塞。默认为阻塞,阻塞的超时时间由maxConnWaitTimeout决定。
-
-* maxConnWaitTimeout\(200ms\)  
+* maxConnWaitTimeout(200ms)
   publish请求等待producer可用连接的超市时间，默认值为200ms。
 
 
