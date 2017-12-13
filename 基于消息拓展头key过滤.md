@@ -12,3 +12,5 @@
            //消费逻辑
         }    
     });
+
+拓展消息发送publish请参[usecase](https://github.com/youzan/nsqJavaSDK/tree/master/src/test/java/it/youzan/nsq/client/ITProducerExt.java),用例中包含拓展消息的发送方法.
