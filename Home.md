@@ -14,11 +14,11 @@ MPUB implemented in 2.4.2
 Use cases:   
 some use case for message producer\(publish\) & consumer\(subscribe\) scenarios.
 
-* [Basic message publish](http://gitlab.qima-inc.com/paas/nsq-client-java/blob/master/src/test/java/it/youzan/nsq/client/ITProducer.java)
-* [Basic message consumption](http://gitlab.qima-inc.com/paas/nsq-client-java/blob/master/src/test/java/it/youzan/nsq/client/ITConsumer.java) 
-* [Ordered message publish, youzan nsq needed](http://gitlab.qima-inc.com/paas/nsq-client-java/blob/master/src/test/java/it/youzan/nsq/client/ITProducerOrdered.java)
-* [Ordered message consumption, youzan nsq needed](http://gitlab.qima-inc.com/paas/nsq-client-java/blob/master/src/test/java/it/youzan/nsq/client/ITConsumerOrdered.java)
-* [Extension message publsh, youzan nsq need](http://gitlab.qima-inc.com/paas/nsq-client-java/blob/master/src/test/java/it/youzan/nsq/client/ITProducerExt.java)
+* [Basic message publish](https://github.com/youzan/nsqJavaSDK/tree/master/src/test/java/it/youzan/nsq/client/ITProducer.java)
+* [Basic message consumption](https://github.com/youzan/nsqJavaSDK/tree/master/src/test/java/it/youzan/nsq/client/ITConsumer.java) 
+* [Ordered message publish, youzan nsq needed](https://github.com/youzan/nsqJavaSDK/tree/master/src/test/java/it/youzan/nsq/client/ITProducerOrdered.java)
+* [Ordered message consumption, youzan nsq needed](https://github.com/youzan/nsqJavaSDK/tree/master/src/test/java/it/youzan/nsq/client/ITConsumerOrdered.java)
+* [Extension message publsh, youzan nsq need](https://github.com/youzan/nsqJavaSDK/tree/master/src/test/java/it/youzan/nsq/client/ITProducerExt.java)
 
 
 
