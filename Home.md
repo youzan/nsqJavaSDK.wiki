@@ -23,5 +23,5 @@ some use case for message producer\(publish\) & consumer\(subscribe\) scenarios.
 ## UserGuide
 ### Get started
 ### Configuration
-SDK的配置项介绍。[]()
+SDK的配置项介绍。[SDK configuration](https://github.com/youzan/nsqJavaSDK/wiki/SDK-Configuration)
 
