@@ -20,5 +20,8 @@ some use case for message producer\(publish\) & consumer\(subscribe\) scenarios.
 * [Ordered message consumption, youzan nsq needed](https://github.com/youzan/nsqJavaSDK/tree/master/src/test/java/it/youzan/nsq/client/ITConsumerOrdered.java)
 * [Extension message publsh, youzan nsq need](https://github.com/youzan/nsqJavaSDK/tree/master/src/test/java/it/youzan/nsq/client/ITProducerExt.java)
 
-
+## UserGuide
+### Get started
+### Configuration
+SDK的配置项介绍。[]()
 
