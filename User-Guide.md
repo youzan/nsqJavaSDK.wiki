@@ -9,7 +9,9 @@ NSQ SDK 配置相关的参数基本都放在NSQConfig。此处列出在使用时
 ### 通用
 
 * lookup addresses\*:
-  SDK连接NSQ集群的URL，使用SDK的必选项。通过NSQConfig.setLookupAddresses\(String\) 指定。和2.3兼容，传入的String参数支持 1. nsq lookupd address；2. 内部版本提供基于DCC的lookupd address 发现地址。
+  SDK连接NSQ集群的URL，使用SDK的必选项。通过NSQConfig.setLookupAddresses\(String\) 指定。和2.3兼容，传入的String参数支持
+1. nsq lookupd address；
+2. 内部版本提供基于DCC的lookupd address 发现地址。
   local trace switches:
   SDK的topic trace开关，通过lookup addresses的连接DCC的场景，将会使用DCC的topic trace开关配置。没使用DCC的SDK可以通过NSQConfig.turnOnLocalTrace\(String...\)开启传入topic参数的trace开关。
 * compression:
@@ -58,7 +60,7 @@ NSQ SDK 配置相关的参数基本都放在NSQConfig。此处列出在使用时
 * blockWhenBorrowConnection (true)
   当producer当前连接池已空时，后续publish请求是否阻塞。默认为阻塞,阻塞的超时时间由maxConnWaitTimeout决定。
 * maxConnWaitTimeout(200ms)
-  publish请求等待producer可用连接的超市时间，默认值为200ms。
+  publish请求等待producer可用连接的超时时间，默认值为200ms。
 
 
 
