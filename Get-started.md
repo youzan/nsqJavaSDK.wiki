@@ -1,6 +1,6 @@
 使用SDK进行消息生产消费集中场景下的基本用法,包括
 * [基本生产消费](https://github.com/youzan/nsqJavaSDK/wiki/Get-started#%E5%9F%BA%E6%9C%AC%E7%94%9F%E4%BA%A7%E6%B6%88%E8%B4%B9)
-* [顺序生产消费](https://github.com/youzan/nsqJavaSDK/wiki/Get-started/_edit#%E9%A1%BA%E5%BA%8F%E6%B6%88%E8%B4%B9%E6%A8%A1%E5%BC%8F)
+* [顺序生产消费](https://github.com/youzan/nsqJavaSDK/wiki/Get-started#%E9%A1%BA%E5%BA%8F%E6%B6%88%E8%B4%B9%E6%A8%A1%E5%BC%8F)
 ## 基本生产消费
 基本生产消费的场景下，消费者订阅到指定topic的channel进项消费，生产者想指定topic发送消息。
 ### Producer生产者
