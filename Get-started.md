@@ -111,4 +111,4 @@ consumer.start();
 ### Producer生产者
 由于顺序消费基于分区有序，生产者在发送消息时，遵循“需要顺序的消息发到相同分区”的规则。SDK提供shardingID接口，具有相同shardingID的消息被发送到同一个分区节点。保证了消息在同一队列中
 
-![ordered producer](https://github.com/youzan/nsqJavaSDK/wiki/pics/ordered_produce.jpg)
+![ordered producer](https://github.com/youzan/nsqJavaSDK/blob/master/doc/pics/ordered_produce.png)
