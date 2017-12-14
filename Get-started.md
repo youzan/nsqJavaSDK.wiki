@@ -109,6 +109,22 @@ consumer.start();
 > SDK进行顺序消费前，请确保目标topic是_支持顺序消费的_。
 
 ### Producer生产者
-由于顺序消费基于分区有序，生产者在发送消息时，遵循“需要顺序的消息发到相同分区”的规则。SDK提供shardingID接口，具有相同shardingID的消息被发送到同一个分区节点。保证了消息在同一队列中
+由于顺序消费基于分区有序，生产者在发送消息时，遵循“需要顺序的消息发到相同分区”的规则。SDK提供shardingID接口，具有相同shardingID的消息被发送到同一个分区节点。保证了相同shardingID的消息在同一分区队列中有序。
 
 ![ordered producer](https://github.com/youzan/nsqJavaSDK/blob/master/doc/pics/ordered_produce.png)
+Producer通过Message.setTopicShardingIDXXX()指定消息的shardingID,目前的实现有
+`
+Message.setTopicShardingIDObject()
+Message.setTopicShardingIDLong()
+Message.setTopicShardingIDString()
+`
+SDK会根据传入对象的hashcode()选择分区发送消息。相比于正常的消息发送，顺序发送消息场景下就多了这一步。
+<pre>
+Topic aTopic = new Topic("JavaTesting-Producer-Base");
+String msgStr = "The quick brown fox jumps over the lazy dog, 那只迅捷的灰狐狸跳过了那条懒狗";
+Message aMsg = Message.create(aTopic, msgStr.getBytes(Charset.defaultCharset()));
+aMsg.setTopicShardingIDLong(123456789l);
+</pre>
+
+### Concumer消费者
+线比较于普通消费，顺序消费场景下的消费者仅需要调用`NSQConfig.setOrdered(true)`后，使用NSQConfig初始化consumer即可。消息的顺序投递由NSQ服务端保证。
