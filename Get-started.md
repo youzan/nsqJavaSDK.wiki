@@ -1,5 +1,7 @@
 使用SDK进行消息生产消费的基本用法,按照角色分为生产者和消费者
-### Producer
+## 基本生产消费
+基本生产消费的场景下，消费者订阅到指定topic的channel进项消费，生产者想指定topic发送消息。
+### Producer生产者
 SDK通过Producer.publish()接口向NSQ同步发送消息。使用生产者发送消息分为以下步骤：
 
 1. 初始化
@@ -37,7 +39,7 @@ Message aMsg = Message.create(aTopic, msgStr.getBytes(Charset.defaultCharset()))
 Producer是closable的，通过close()方法销毁当前producer。已经销毁的producer不可复用.
 
 
-### Consumer
+### Consumer消费者
 nsq消息处理使用异步处理的方式。消费者订阅目标topic，和nsq建立连接后，nsq根据rdy值大小向消费者投递消息，单个nsq分区同一时间内投递中（未被消费者ack）的消息数量不超过rdy值。SDK consumer通过预设的消费回调函数对消息进行处理，并根据配置或否ack。
 
 > 目前nsq支持的消息投递模式为服务端投递并管理消费位点（服务端“推”的模式）
@@ -78,3 +80,33 @@ consumer.setMessageHandler(handler);
 //启动
 consumer.start();
 </pre>
+由于NSQ消费逻辑是异步的，如果在一个测试用例里面执行的话，你可能会发现程序直接就退出了。为了观察到消费逻辑工作，我们使用CountDownLatch对消费逻辑和主进程进行同步。最后发消费逻辑放在testcase里面的代码看起来是这样的：
+
+<pre>
+    public void test() throws Exception {
+        final CountDownLatch latch = new CountDownLatch(10);
+        Consumer consumer = new ConsumerImplV2(config, new MessageHandler() {
+            @Override
+            public void process(NSQMessage message) {
+                System.out.println(message.getReadableContent());
+                latch.countDown();
+            }
+        });
+        consumer.setAutoFinish(true);
+        consumer.subscribe("JavaTesting-Producer-Base");
+        consumer.start();
+        try {
+            Assert.assertTrue(latch.await(1, TimeUnit.MINUTES));
+        } finally {
+            consumer.close();
+        }
+    }
+</pre>
+代码使用了Consumer的另外一个构造函数，通过第二个参数传递消费逻辑。主线程在消费逻辑收到10条消息(成功)，或者超过1分钟（失败）后将退出。
+
+## 顺序消费模式
+普通模式下的消息在消费的时候，NSQ不保证消息到达consumer的顺序性。需要顺序消费的topic通过配置进行顺序消费和生产。NSQ的顺序消费基于分区有序，同一个分区内的消息有序投递。
+> SDK进行顺序消费前，请确保目标topic是_支持顺序消费的_。
+
+### Producer生产者
+由于顺序消费基于分区有序，生产者在发送消息时，遵循“需要顺序的消息发到相同分区”的规则。SDK提供shardingID接口，具有相同shardingID的消息被发送到同一个分区节点。保证了消息在同一队列中
