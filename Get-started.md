@@ -142,12 +142,12 @@ aMsg.setTopicShardingIDLong(123456789l);
 
 第二个方法中额外的参数允许消息列表被分批发送，批次之间的消息不保证先后顺序。方法返回发送失败的批次中的消息。
 <pre>
-            producer = new ProducerImplV2(config);
-            producer.start();
-            List<byte[]> msgs = new ArrayList<>();
-            for(int cnt = 0; cnt < 2345; cnt++) {
-                msgs.add(msgBytes);
-            }
-            List<byte[]> failedMsgs = producer.publishMulti(msgs, topic, 100);
+producer = new ProducerImplV2(config);
+producer.start();
+List<byte[]> msgs = new ArrayList<>();
+for(int cnt = 0; cnt < 2345; cnt++) {
+    msgs.add(msgBytes);
+}
+List<byte[]> failedMsgs = producer.publishMulti(msgs, topic, 100);
 </pre>
 
