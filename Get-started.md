@@ -1,6 +1,9 @@
 使用SDK进行消息生产消费集中场景下的基本用法,包括
 * [基本生产消费](https://github.com/youzan/nsqJavaSDK/wiki/Get-started#%E5%9F%BA%E6%9C%AC%E7%94%9F%E4%BA%A7%E6%B6%88%E8%B4%B9)
 * [顺序生产消费](https://github.com/youzan/nsqJavaSDK/wiki/Get-started#%E9%A1%BA%E5%BA%8F%E6%B6%88%E8%B4%B9%E6%A8%A1%E5%BC%8F)
+* [批量消息发送]()
+* [消息追踪（message tracing）]()
+* [拓展消息]()
 ## 基本生产消费
 基本生产消费的场景下，消费者订阅到指定topic的channel进项消费，生产者想指定topic发送消息。
 ### Producer生产者
@@ -130,3 +133,21 @@ aMsg.setTopicShardingIDLong(123456789l);
 
 ### Concumer消费者
 线比较于普通消费，顺序消费场景下的消费者仅需要调用`NSQConfig.setOrdered(true)`后，使用NSQConfig初始化consumer即可。消息的顺序投递由NSQ服务端保证。
+
+## 批量消息发送
+批量消息发送通过nsq支持的mpub命令在一次传输中发送多条消息
+
+> ProducerImplV2.publishMulti(List<byte[]> messages, Topic topic);
+> ProducerImplV2.publishMulti(List<byte[]> messages, Topic topic, int batchSize);
+
+第二个方法中额外的参数允许消息列表被分批发送，批次之间的消息不保证先后顺序。方法返回发送失败的批次中的消息。
+<pre>
+            producer = new ProducerImplV2(config);
+            producer.start();
+            List<byte[]> msgs = new ArrayList<>();
+            for(int cnt = 0; cnt < 2345; cnt++) {
+                msgs.add(msgBytes);
+            }
+            List<byte[]> failedMsgs = producer.publishMulti(msgs, topic, 100);
+</pre>
+
