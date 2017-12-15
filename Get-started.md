@@ -1,4 +1,8 @@
-使用SDK进行消息生产消费的基本用法,按照角色分为生产者和消费者
+使用SDK进行消息生产消费集中场景下的基本用法,包括
+* [基本生产消费](https://github.com/youzan/nsqJavaSDK/wiki/Get-started#%E5%9F%BA%E6%9C%AC%E7%94%9F%E4%BA%A7%E6%B6%88%E8%B4%B9)
+* [顺序生产消费](https://github.com/youzan/nsqJavaSDK/wiki/Get-started#%E9%A1%BA%E5%BA%8F%E6%B6%88%E8%B4%B9%E6%A8%A1%E5%BC%8F)
+* [批量消息发送](https://github.com/youzan/nsqJavaSDK/wiki/Get-started#%E6%89%B9%E9%87%8F%E6%B6%88%E6%81%AF%E5%8F%91%E9%80%81)
+* [拓展消息](https://github.com/youzan/nsqJavaSDK/wiki/Get-started#%E6%8B%93%E5%B1%95%E6%B6%88%E6%81%AF)
 ## 基本生产消费
 基本生产消费的场景下，消费者订阅到指定topic的channel进项消费，生产者想指定topic发送消息。
 ### Producer生产者
@@ -106,7 +110,7 @@ consumer.start();
 
 ## 顺序消费模式
 普通模式下的消息在消费的时候，NSQ不保证消息到达consumer的顺序性。需要顺序消费的topic通过配置进行顺序消费和生产。NSQ的顺序消费基于分区有序，同一个分区内的消息有序投递。
-> SDK进行顺序消费前，请确保目标topic是_支持顺序消费的_。
+> SDK进行顺序消费前，请确保目标topic是支持顺序消费的。
 
 ### Producer生产者
 由于顺序消费基于分区有序，生产者在发送消息时，遵循“需要顺序的消息发到相同分区”的规则。SDK提供shardingID接口，具有相同shardingID的消息被发送到同一个分区节点。保证了相同shardingID的消息在同一分区队列中有序。
@@ -128,3 +132,37 @@ aMsg.setTopicShardingIDLong(123456789l);
 
 ### Concumer消费者
 线比较于普通消费，顺序消费场景下的消费者仅需要调用`NSQConfig.setOrdered(true)`后，使用NSQConfig初始化consumer即可。消息的顺序投递由NSQ服务端保证。
+
+## 批量消息发送
+批量消息发送通过nsq支持的mpub命令在一次传输中发送多条消息
+
+> ProducerImplV2.publishMulti(List<byte[]> messages, Topic topic);
+> ProducerImplV2.publishMulti(List<byte[]> messages, Topic topic, int batchSize);
+
+第二个方法中额外的参数允许消息列表被分批发送，批次之间的消息不保证先后顺序。方法返回发送失败的批次中的消息。
+<pre>
+producer = new ProducerImplV2(config);
+producer.start();
+List<byte[]> msgs = new ArrayList<>();
+for(int cnt = 0; cnt < 2345; cnt++) {
+    msgs.add(msgBytes);
+}
+List<byte[]> failedMsgs = producer.publishMulti(msgs, topic, 100);
+</pre>
+
+## 拓展消息
+拓展消息使用了youzan nsq中新定义的消息格式，支持在消息中附加json k/v。SDK为生产方和消费方提供了设置/解析拓展内容的接口。
+>该功能需要topic需要拓展消息格式。对不支持拓展消息格式的topic发送拓展消息会收到E_EXT_NOT_SUPPORT的报错。
+
+### Producer
+通过Message.setJsonHeaderExt()传入一个json格式的map作为拓展消息，并发送。
+<pre>
+Map<String, String> properties = new HashMap<>();
+properties.put("key" ,"javaSDK");
+msg.setJsonHeaderExt(properties);
+producer.publish(msg);
+</pre>
+>nsq 的消息大小不应超过服务端设置的上限，拓展消息的大小也包含在内。
+
+### Consumer
+Consumer的消费逻辑中，`Object NSQMessage.getExtByName(String key), Map<String, Object> NSQMessage.getJsonExtHeader()`接口用于获取消息中单个值和全部的json拓展k/v
