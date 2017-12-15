@@ -163,3 +163,6 @@ msg.setJsonHeaderExt(properties);
 producer.publish(msg);
 </pre>
 >nsq 的消息大小不应超过服务端设置的上限，拓展消息的大小也包含在内。
+
+### Consumer
+Consumer的消费逻辑中，`Object NSQMessage.getExtByName(String key), Map<String, Object> NSQMessage.getJsonExtHeader()`接口用于获取消息中单个值和全部的json拓展k/v
