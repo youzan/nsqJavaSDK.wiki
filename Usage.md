@@ -25,6 +25,8 @@ Producer的消息发送是同步发送，publish正常退出后表示发送成�
 
 ## Consumer
 
+### tuning consume performance
+
 Consumer的消费基于异步，消息被提交给Consumer内部的线程池，由线程池调用MessageHandler的消息处理逻辑。在初始化消费者时，请结合应用的消费能力
 确定以下配置
 
@@ -41,3 +43,30 @@ Consumer的消费基于异步，消息被提交给Consumer内部的线程池，�
 3. 消费能力
     
     消费速度较慢的情况下，较大的rdy值可能会造成下发的消息在SDK端超时。结合消费速度，设置消费线程数以及rdy。
+
+### 重复消费处理
+
+nsq在消息投递策略上保证"at least once"，消息队列中的消息至少下发一次，由nsqd服务端保证。SDK在调用消费逻辑时，抛出任何异常时，SDK会
+requeue该消息，等待nsqd下次重新下发消息。requeue的timeout由`NSQConfig.setNextConsumingInSeconds(int)`指定，如果该值为0，requeue的
+消息在服务端不会等待而直接下发。
+
+> next consuming timeout为期望值，业务方不应依赖该数值进行精准延时消费。详情请参考http://nsq.io/clients/tcp_protocol_spec.html#req
+
+实际生产中，由于消息格式或者其他问题，导致消息始终无法被消费逻辑正常消费。此时不加任何处理，会导致消息一直在队列中被重复下发。消费逻辑应该
+结合消息的attempt，适时finish消息。attempt通过`NSQMessage.getReadableAttempts()`查看。消费逻辑中加入以下逻辑，当attempt超过预设的
+阈值时，消费逻辑告警或者打印日志内容，之后消费逻辑退出（SDK自动finish）或者finish该条消息（手动管理finish）。如下流程图所示
+
+![message consumption process](https://github.com/youzan/nsqJavaSDK/blob/master/doc/pics/consumption_logic.png)
+
+### 顺序消费
+
+NSQ新集群中，消息的顺序生产／消费基于topic partition。Producer（生产者）通过指定shardingID，向目标partition发送消息；Consumer（消费者
+）通过指定partitionID，从指定partition接收消息。Consumer进行顺序消费时时，Rdy相当于将被NSQ服务端指定为1，在当前消息Finish之前不会推送
+下一条。NSQ服务器端topic进行强制消费配置，当日志出现
+
+    E_SUB_ORDER_IS_MUST
+
+错误消息时，说明该topic必须进行顺序消费。
+
+Note: 当某个partition不可用时，SDK将无法从NSQ查询到相应的partition信息，此时尝试Pub／Sub至该分区的操作将返回NSQPartitionNotAvailableException。
+Producer在捕获该异常后将尝试重试，Consumer将会打印错误日志和堆栈。
