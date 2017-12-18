@@ -19,7 +19,7 @@ some use case for message producer\(publish\) & consumer\(subscribe\) scenarios.
 * [Multi message publish](https://github.com/youzan/nsqJavaSDK/tree/master/src/test/java/it/youzan/nsq/client/ITProducer.java#L151)
 * [Ordered message publish, youzan nsq needed](https://github.com/youzan/nsqJavaSDK/tree/master/src/test/java/it/youzan/nsq/client/ITProducerOrdered.java)
 * [Ordered message consumption, youzan nsq needed](https://github.com/youzan/nsqJavaSDK/tree/master/src/test/java/it/youzan/nsq/client/ITConsumerOrdered.java)
-* [Extension message publsh, youzan nsq need](https://github.com/youzan/nsqJavaSDK/tree/master/src/test/java/it/youzan/nsq/client/ITProducerExt.java)
+* [Extension message publish, youzan nsq need](https://github.com/youzan/nsqJavaSDK/tree/master/src/test/java/it/youzan/nsq/client/ITProducerExt.java)
 
 ## UserGuide
 ### Get started
