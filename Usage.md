@@ -7,6 +7,8 @@ http-address或者topic/channel未创建。
 
 ## Producer
 
+### Producer 并发
+
 Producer在往nsqd发送消息是，基本流程为，
 1. 根据lookup结果获取nsqd地址；
 2. 根据nsqd地址，获取或创建nsqd连接；
@@ -18,10 +20,15 @@ Producer保证线程安全，生产方应用可以维护一个Producer对象。�
 
 Producer的消息发送是同步发送，publish正常退出后表示发送成功。
 
-### message trace & extension message
+### message trace vs extension message
 
 消息追踪和拓展消息不能同时发送，Producer如果同时调用了`Message.traced()`，并且设置了desiredTag和jsonExtensionHeader的情况下，消息
 追踪请求将被忽略。
+
+### 消息发送重试
+
+非顺序消息的发送场景下，当向某个选中的nsqd节点发送消息失败时，根据NSQConfig.setPublishRetry(int)的重试次数，sdk将尝试使用其他nsqd节点
+进行重试，全部重试失败后，Producer将向上抛出异常`NSQPubException`。
 
 ## Consumer
 
@@ -44,7 +51,7 @@ Consumer的消费基于异步，消息被提交给Consumer内部的线程池，�
     
     消费速度较慢的情况下，较大的rdy值可能会造成下发的消息在SDK端超时。结合消费速度，设置消费线程数以及rdy。
 
-### 重复消费处理
+### 消费处理
 
 nsq在消息投递策略上保证"at least once"，消息队列中的消息至少下发一次，由nsqd服务端保证。SDK在调用消费逻辑时，抛出任何异常时，SDK会
 requeue该消息，等待nsqd下次重新下发消息。requeue的timeout由`NSQConfig.setNextConsumingInSeconds(int)`指定，如果该值为0，requeue的
@@ -68,5 +75,10 @@ NSQ新集群中，消息的顺序生产／消费基于topic partition。Producer
 
 错误消息时，说明该topic必须进行顺序消费。
 
-Note: 当某个partition不可用时，SDK将无法从NSQ查询到相应的partition信息，此时尝试Pub／Sub至该分区的操作将返回NSQPartitionNotAvailableException。
-Producer在捕获该异常后将尝试重试，Consumer将会打印错误日志和堆栈。
+和顺序生产的情况类似，当topic的某个partition不可用时，SDK将无法从NSQ查询到相应的partition信息，此时尝试Pub／Sub至该分区的操作将返回
+`NSQPartitionNotAvailableException`。Producer在捕获该异常后将尝试重试，Consumer将会打印错误日志和堆栈。
+
+### Debug
+消费逻辑在debug过程中，可以通过`NSQMessage.toString()`打印消息的internalID, attempt, 以及topic等必要信息。对于消息消费延时敏感的应用
+消费逻辑中建议打印收到消息的时间点和消息时间戳的时间间隔，超出指定值时可以报警。同时建议打印消息消费的花费时间，由于nsq值保证consumer在消费完下
+发消息前（最大等于rdy）不会再推送新的消息，对于消费速度较慢的应用，由于新的消息迟迟无法下发，会导致消息消费延时。 

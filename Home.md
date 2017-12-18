@@ -26,4 +26,5 @@ some use case for message producer\(publish\) & consumer\(subscribe\) scenarios.
 使用方法的快速介绍。[Get started](https://github.com/youzan/nsqJavaSDK/wiki/Get-started)
 ### Configuration
 SDK的配置项介绍。[SDK configuration](https://github.com/youzan/nsqJavaSDK/wiki/SDK-Configuration)
-
+### Usage
+SDK Producer & Consumer使用中的注意事项和最佳实践。[Usage](https://github.com/youzan/nsqJavaSDK/wiki/Usage)
