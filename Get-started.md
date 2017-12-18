@@ -10,7 +10,7 @@ SDK通过Producer.publish()接口向NSQ同步发送消息。使用生产者发�
 
 1. 初始化
 
-SDK统一使用NSQConfig初始化生产者和消费者，在NSQConfig中，通过指定nsq集群的lookupd http address，告知生产者目标集群的地址.
+SDK统一使用NSQConfig初始化生产者和消费者，在NSQConfig中，通过指定nsq集群的lookupd http address，告知生产者目标集群的地址。
     <pre>NSQConfig config = new NSQConfig();
     config.setLookupAddresses("127.0.0.1:4161");</pre>
 对于生产者,以能够正常发送消息为目标所需要指定的配置只有lookupd http address.
@@ -165,4 +165,4 @@ producer.publish(msg);
 >nsq 的消息大小不应超过服务端设置的上限，拓展消息的大小也包含在内。
 
 ### Consumer
-Consumer的消费逻辑中，`Object NSQMessage.getExtByName(String key), Map<String, Object> NSQMessage.getJsonExtHeader()`接口用于获取消息中单个值和全部的json拓展k/v
+Consumer的消费逻辑中，`Object NSQMessage.getExtByName(String key), Map<String, Object> NSQMessage.getJsonExtHeader()`接口用于获取消息中单个值和全部的json拓展k/v。
