@@ -44,8 +44,7 @@ Consumer的消费基于异步，消息被提交给Consumer内部的线程池，�
 
 2. 消费线程数大小
 
-    消费线程的值可以和rdy值相对应。举例，rdy为3的情况下，topic为2分区，消费2个topic。此时的consumer pool size可设置为3（rdy#）* 2（partition#）
-    * 2（topic#） = 12。
+    消费线程的值可以和rdy值相对应。举例，rdy为3的情况下，topic为2分区，消费2个topic。此时的consumer pool size可设置为3（rdy#）* 2（partition#）* 2（topic#） = 12。
     
 3. 消费能力
     
