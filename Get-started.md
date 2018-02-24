@@ -109,10 +109,10 @@ consumer.start();
 代码使用了Consumer的另外一个构造函数，通过第二个参数传递消费逻辑。主线程在消费逻辑收到10条消息(成功)，或者超过1分钟（失败）后将退出。
 
 #### 消费逻辑中的消息重试
-SDK通过捕获消费逻辑抛出的异常来对当前消费的消息进行重试。对于任意的Exception,SDK都会对当前消息进行requeue。SDK中规定了以下两类Exception，在捕获到时会有特殊处理：
+SDK通过捕获消费逻辑抛出的异常来对当前消费的消息进行重试。对于任意的Exception,SDK都会对当前消息进行requeue。SDK中规定了以下两类特别的Exception，在捕获到时会有特殊处理：
 1. ExplicitRequeueException 消费逻辑抛出ExplicitRequeueException的情况下，SDK在requeue该条消息前，不会打印错误日志；
 2. RetryBusinessException   消费逻辑抛出该异常后，sdk会尝试重新调用消费逻辑对当前消息进行消费，重新消费如果抛出任何异常，SDK将requeue该条消息。
-
+3. 对于其他的Exception类型，SDK在打印错误日志后requeue消息。
 ## 顺序消费模式
 普通模式下的消息在消费的时候，NSQ不保证消息到达consumer的顺序性。需要顺序消费的topic通过配置进行顺序消费和生产。NSQ的顺序消费基于分区有序，同一个分区内的消息有序投递。
 > SDK进行顺序消费前，请确保目标topic是支持顺序消费的。
