@@ -84,7 +84,7 @@ consumer.setMessageHandler(handler);
 //启动
 consumer.start();
 </pre>
-由于NSQ消费逻辑是异步的，如果在一个测试用例里面执行的话，你可能会发现程序直接就退出了。为了观察到消费逻辑工作，我们使用CountDownLatch对消费逻辑和主进程进行同步。最后发消费逻辑放在testcase里面的代码看起来是这样的：
+由于NSQ消费逻辑是异步的，如果在一个测试用例里面执行的话，你会发现程序直接就退出了。为了观察到消费逻辑工作，我们使用CountDownLatch对消费逻辑和主进程进行同步。最后发消费逻辑放在testcase里面的代码看起来是这样的：
 
 <pre>
     public void test() throws Exception {
