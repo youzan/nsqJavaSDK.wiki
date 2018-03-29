@@ -55,7 +55,9 @@ Consumer的消费基于异步，消息被提交给Consumer内部的线程池，�
 nsq在消息投递策略上保证"at least once"，消息队列中的消息至少下发一次，由nsqd服务端保证。SDK在调用消费逻辑时，抛出任何异常时，SDK会
 requeue该消息，等待nsqd下次重新下发消息。requeue的timeout由`NSQConfig.setNextConsumingInSeconds(int)`指定，如果该值为0，requeue的
 消息在服务端不会等待而直接下发。同时SDK提供了基于消息级别的requeue timeout, 通过`NSQMessage.setNextConsumingInSeconds(int)`
-
+对于消息消费需要等待下游同步的场景，可以：
+1. 设置NextConsumingInSeconds，设置消息重投的希望值
+2. 抛出ExplicitRequeueException, 触发sdk requeue后，等待重新消费。
 > next consuming timeout为期望值，业务方不应依赖该数值进行精准延时消费。详情请参考http://nsq.io/clients/tcp_protocol_spec.html#req
 
 实际生产中，由于消息格式或者其他问题，导致消息始终无法被消费逻辑正常消费。此时不加任何处理，会导致消息一直在队列中被重复下发。消费逻辑应该
