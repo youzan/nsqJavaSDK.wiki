@@ -1,6 +1,6 @@
 ## Overview
 
-总结NSQ Java SDK过程中遇到的问题，介绍SDK使用的"也许是"最佳实现。
+总结NSQ Java SDK过程中遇到的问题，介绍SDK使用的"也许是"最佳实践。
 
 > 首先请确保初始化使用了正确的lookup-http-address，并且topic以及相应的channel已经存在，运维过程中的大多数生产/消费问题来自于错误的lookup-
 http-address或者topic/channel未创建。
