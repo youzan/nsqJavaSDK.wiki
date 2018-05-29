@@ -14,7 +14,7 @@
 
 用户在NSQConfig中使用新的函数设置消息匹配的kv值，并初始化Consumer。Consumer将根据设置的kv以及匹配模式对带有拓展消息头的消息进行过滤。
 
-### Message Filter Mode
+## Message Filter Mode
 Client 支持的消息kv过滤模式有一下三种：
 1. 精确匹配（EXACT_MATCH_FILTER）：按照指定的kv，在消息中查找相同的kv进行匹配；
 2. 正则匹配（REG_EXP_MATCH_FILTER）：设置的kv中的value为正则表达式(pattern)，Consumer将对消息头中对应的value进行正则匹配检查（是否符合pattern）；
@@ -22,7 +22,7 @@ Client 支持的消息kv过滤模式有一下三种：
 4. 多键值匹配（MULTI_MATCH_FILTER）：设置一个kv映射，Consumer将对消息头中对应的kv与kv映射进行精确匹配，可以指定全部匹配（all）或者
 任意匹配（any）；
 
-###API
+## API
 2.4.2中新增以下接口支持消息kv过滤：
 1. `NSQConfig.setConsumeMessageFilter(String key, String filterVal)`
 设置消息过滤的kv匹配
@@ -34,7 +34,7 @@ Client 支持的消息kv过滤模式有一下三种：
 `NSQConfig.setConsumeMessageFilter(String key, String filterVal)`
 
 ## Usage
-此处仅展示新函数的使用，完成的代码请参见测试用例
+此处仅展示新函数的使用，完成的代码请参见测试用例[consumerTest](https://github.com/youzan/nsqJavaSDK/blob/785970d0b84885d67fab9fabe8c23a58fc8868d6/src/test/java/com/youzan/nsq/client/ConsumerTest.java#L139)
 1. 精确匹配
 
     final NSQConfig config = new NSQConfig("BaseConsumer");
@@ -42,21 +42,20 @@ Client 支持的消息kv过滤模式有一下三种：
     config.setConsumeMessageFilterMode(ConsumeMessageFilterMode.EXACT_MATCH);
     //设置匹配键值对
     config.setConsumeMessageFilter("key1", "val1");
-    
     Consumer consumer = new ConsumerImplV2(config, new MessageHandler(){
         @Override
         public void process(NSQMessage message) {
            //消费逻辑
         }    
     });
+
 2. 正则匹配
 
     final NSQConfig config = new NSQConfig("BaseConsumer");
     //设置过滤模式为正则匹配
     config.setConsumeMessageFilterMode(ConsumeMessageFilterMode.REGEXP_MATCH);
     //设置匹配键值正则表达式
-    config.setConsumeMessageFilter("key1", "val\\w+1\\d+");
-        
+    config.setConsumeMessageFilter("key1", "val\\w+1\\d+");    
     Consumer consumer = new ConsumerImplV2(config, new MessageHandler(){
         @Override
         public void process(NSQMessage message) {
@@ -80,6 +79,7 @@ Client 支持的消息kv过滤模式有一下三种：
     });
     
 4. 多键值匹配
+
     final NSQConfig config = new NSQConfig("BaseConsumer");
     //设置过滤模式为多键值匹配
     config.setConsumeMessageFilterMode(ConsumeMessageFilterMode.MULTI_MATCH);
@@ -87,8 +87,10 @@ Client 支持的消息kv过滤模式有一下三种：
     filters.put("key1", "val1");
     filters.put("key2", "val2");
     filters.put("key3", "val3");
+
     //设置多键值匹配键值对，NSQConfig.MultiFiltersRelation.all 表示消息头中的键值对需要完全匹配filters中的键值对
     //NSQConfig.MultiFiltersRelation.any 表示消息头中的键值对只需任意匹配filters中的键值对
+
     config.setConsumeMessageMultiFilters(NSQConfig.MultiFiltersRelation.all, filters);
     
 > ps: 拓展消息发送publish请参[usecase](https://github.com/youzan/nsqJavaSDK/tree/master/src/test/java/it/youzan/nsq/client/ITProducerExt.java),用例中包含拓展消息的发送方法.
