@@ -94,7 +94,8 @@ Client 支持的消息kv过滤模式有一下三种：
     config.setConsumeMessageMultiFilters(NSQConfig.MultiFiltersRelation.all, filters);
 
 5. 反向匹配
-   //反向匹配在上述匹配的基础上通过调用以下语句生效，Consumer将对匹配的结果取反。
+
+    //反向匹配在上述匹配的基础上通过调用以下语句生效，Consumer将对匹配的结果取反。
     config.setConsumeMessageFilterInverse(true);
 
 > ps: 拓展消息发送publish请参[usecase](https://github.com/youzan/nsqJavaSDK/tree/master/src/test/java/it/youzan/nsq/client/ITProducerExt.java),用例中包含拓展消息的发送方法.
