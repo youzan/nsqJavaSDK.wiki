@@ -21,6 +21,8 @@ NSQ SDK 配置相关的参数基本都放在NSQConfig。此处列出在使用时
 
 * consumer name\*
   Consumer消费topic的channel名称，使用consumer消费时的必选项。通过NSQConfig.setConsumerName\(String\)，或者NSQConfig\(String\)构造函数指定。channel在nsq中的概念相当于kafka中的consumerGroup，消息在消费相同channel的客户端连接中随机或者按照过滤条件（如标签）投递。
+* message timeout in milli sec（60*1000）
+  Consumer消息消费超时，消息消费时间超过该值时，nsq服务端将重新下发该消息。消息超时的最大值为15min(15*60*1000 milli sec)。
 * ordered（false）
   Consumer进行顺序消费的开关，默认值为false。使用顺序消费的场景下通过NSConfig.setOrdered\(boolean\) 开启。
   message timeout in millisecond（60 x 1000）
@@ -42,10 +44,8 @@ NSQ SDK 配置相关的参数基本都放在NSQConfig。此处列出在使用时
   消息消费时的采样率，有效区间为\[0,99\]。默认值为0（不采样）。
 * netty pool size\(cpu\# \* 2\)  
   consumer消费者的netty工作线程数。SDK使用netty实现通信，netty工作线程主要任务是将解码后的消息提交给consumer。
-
 * expected rdy update policy（DEFAULT\_EXP\_RDY\_POLICY\)  
   expectedRdy的增长/衰减策略。一般情况下无需修改。
-
 * consume message filter, consume message filter mode  
   消息消费过滤配置，参考[基于消息拓展头key过滤](https://github.com/youzan/nsqJavaSDK/wiki/%E5%9F%BA%E4%BA%8E%E6%B6%88%E6%81%AF%E6%8B%93%E5%B1%95%E5%A4%B4key%E8%BF%87%E6%BB%A4)
 
