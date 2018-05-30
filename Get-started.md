@@ -136,7 +136,7 @@ aMsg.setTopicShardingIDLong(123456789l);
 </pre>
 
 ### Concumer消费者
-线比较于普通消费，顺序消费场景下的消费者仅需要调用`NSQConfig.setOrdered(true)`后，使用NSQConfig初始化consumer即可。消息的顺序投递由NSQ服务端保证。
+相比较于普通消费，顺序消费场景下的消费者仅需要调用`NSQConfig.setOrdered(true)`后，使用NSQConfig初始化consumer即可。消息的顺序投递由NSQ服务端保证。
 
 ## 批量消息发送
 批量消息发送通过nsq支持的mpub命令在一次传输中发送多条消息
