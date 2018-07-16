@@ -3,6 +3,7 @@
 * [顺序生产消费](https://github.com/youzan/nsqJavaSDK/wiki/Get-started#%E9%A1%BA%E5%BA%8F%E6%B6%88%E8%B4%B9%E6%A8%A1%E5%BC%8F)
 * [批量消息发送](https://github.com/youzan/nsqJavaSDK/wiki/Get-started#%E6%89%B9%E9%87%8F%E6%B6%88%E6%81%AF%E5%8F%91%E9%80%81)
 * [拓展消息](https://github.com/youzan/nsqJavaSDK/wiki/Get-started#%E6%8B%93%E5%B1%95%E6%B6%88%E6%81%AF)
+* [异步消息]（https://github.com/youzan/nsqJavaSDK/wiki/Get-started#%E5%BC%82%E6%AD%A5%E6%B6%88%E6%81%AF%E5%8F%91%E9%80%81）
 ## 基本生产消费
 基本生产消费的场景下，消费者订阅到指定topic的channel进项消费，生产者想指定topic发送消息。
 ### Producer生产者
