@@ -8,8 +8,11 @@ NSQ client Java SDK offers NSQ message producer and consumer to communicate with
 
 ### New in 2.4.2-SNAPSHOT
 
-Note worthy:  
-MPUB implemented in 2.4.2
+Note worthy:
+* Java 1.8 needed for NSQ-Client 2.4.2 runtime;
+* MPUB implemented in 2.4.2;
+* async publish support;
+* Consumer filter support(youzan nsq needed);
 
 Use cases:   
 some use case for message producer\(publish\) & consumer\(subscribe\) scenarios.
