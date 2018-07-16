@@ -10,7 +10,7 @@ SDK通过Producer.publish()接口向NSQ同步发送消息。使用生产者发�
 
 1. 初始化
 
-SDK统一使用NSQConfig初始化生产者和消费者，在NSQConfig中，通过指定nsq集群的lookupd http address，告知生产者目标集群的地址.
+SDK统一使用NSQConfig初始化生产者和消费者，在NSQConfig中，通过指定nsq集群的lookupd http address，告知生产者目标集群的地址。
     <pre>NSQConfig config = new NSQConfig();
     config.setLookupAddresses("127.0.0.1:4161");</pre>
 对于生产者,以能够正常发送消息为目标所需要指定的配置只有lookupd http address.
@@ -84,7 +84,7 @@ consumer.setMessageHandler(handler);
 //启动
 consumer.start();
 </pre>
-由于NSQ消费逻辑是异步的，如果在一个测试用例里面执行的话，你可能会发现程序直接就退出了。为了观察到消费逻辑工作，我们使用CountDownLatch对消费逻辑和主进程进行同步。最后发消费逻辑放在testcase里面的代码看起来是这样的：
+由于NSQ消费逻辑是异步的，如果在一个测试用例里面执行的话，你会发现程序直接就退出了。为了观察到消费逻辑工作，我们使用CountDownLatch对消费逻辑和主进程进行同步。最后发消费逻辑放在testcase里面的代码看起来是这样的：
 
 <pre>
     public void test() throws Exception {
@@ -108,6 +108,11 @@ consumer.start();
 </pre>
 代码使用了Consumer的另外一个构造函数，通过第二个参数传递消费逻辑。主线程在消费逻辑收到10条消息(成功)，或者超过1分钟（失败）后将退出。
 
+#### 消费逻辑中的消息重试
+SDK通过捕获消费逻辑抛出的异常来对当前消费的消息进行重试。对于任意的Exception,SDK都会对当前消息进行requeue。SDK中规定了以下两类特别的Exception，在捕获到时会有特殊处理：
+1. ExplicitRequeueException 消费逻辑抛出ExplicitRequeueException的情况下，SDK在requeue该条消息前，不会打印错误日志；
+2. RetryBusinessException   消费逻辑抛出该异常后，sdk会尝试重新调用消费逻辑对当前消息进行消费，重新消费如果抛出任何异常，SDK将requeue该条消息。
+3. 对于其他的Exception类型，SDK在打印错误日志后requeue消息。
 ## 顺序消费模式
 普通模式下的消息在消费的时候，NSQ不保证消息到达consumer的顺序性。需要顺序消费的topic通过配置进行顺序消费和生产。NSQ的顺序消费基于分区有序，同一个分区内的消息有序投递。
 > SDK进行顺序消费前，请确保目标topic是支持顺序消费的。
@@ -131,7 +136,7 @@ aMsg.setTopicShardingIDLong(123456789l);
 </pre>
 
 ### Concumer消费者
-线比较于普通消费，顺序消费场景下的消费者仅需要调用`NSQConfig.setOrdered(true)`后，使用NSQConfig初始化consumer即可。消息的顺序投递由NSQ服务端保证。
+相比较于普通消费，顺序消费场景下的消费者仅需要调用`NSQConfig.setOrdered(true)`后，使用NSQConfig初始化consumer即可。消息的顺序投递由NSQ服务端保证。
 
 ## 批量消息发送
 批量消息发送通过nsq支持的mpub命令在一次传输中发送多条消息
@@ -184,4 +189,4 @@ producer.publish(msg);
 >nsq 的消息大小不应超过服务端设置的上限，拓展消息的大小也包含在内。
 
 ### Consumer
-Consumer的消费逻辑中，`Object NSQMessage.getExtByName(String key), Map<String, Object> NSQMessage.getJsonExtHeader()`接口用于获取消息中单个值和全部的json拓展k/v
+Consumer的消费逻辑中，`Object NSQMessage.getExtByName(String key), Map<String, Object> NSQMessage.getJsonExtHeader()`接口用于获取消息中单个值和全部的json拓展k/v。
