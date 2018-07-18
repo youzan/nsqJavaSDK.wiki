@@ -3,6 +3,15 @@
 根据指定的消息过滤类型以及k/v用于过滤消息的拓展头中包含指定k/v的消息。此处指定的kv中的value可以是固定值或者是指定的模式（glob, regexp）。
 默认的匹配k/v为空，默认的过滤模类型为精准匹配（EXACT_MATCH_FILTER）。对于不支持拓展消息的topic，该过滤配置不生效。
 
+>nsq服务端消费时对于过滤标签的处理
+>
+>消费时, 根据"filter_ext_key"对应的ext信息以及客户端identify的ext_filter内容做比较判断是否需要投递:
+>1. 消息内容没有标识信息或者标识信息空, 则只会投递没有ext_filter或者ext_filter为空的客户端.
+>2. 消息有过滤标识信息, 投递到匹配的ext_filter的消费channel, 没指定ext_filter的channel也要投递.
+>3. 对于某个channel不匹配的消息, 服务端视为已消费, 自动跳过并做确认ack处理.
+>为了减少服务端CPU消耗, 匹配算法可以做优化, 比如如果长度大于一定字符, 则只匹配一部分前缀, 由客户端sdk做进一步的过滤
+
+
 区别于基于消息拓展头key过滤功能，本功能支持对于拓展消息头中的key/value值，依照设置的模式进行匹配。根据实现流程，基于k/v的消息过滤优与基于消息拓展key的匹配逻辑如下：
 
     if (skipKeyVerify() || messageFilter())    
