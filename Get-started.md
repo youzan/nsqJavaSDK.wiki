@@ -3,7 +3,6 @@
 * [顺序生产消费](https://github.com/youzan/nsqJavaSDK/wiki/Get-started#%E9%A1%BA%E5%BA%8F%E6%B6%88%E8%B4%B9%E6%A8%A1%E5%BC%8F)
 * [批量消息发送](https://github.com/youzan/nsqJavaSDK/wiki/Get-started#%E6%89%B9%E9%87%8F%E6%B6%88%E6%81%AF%E5%8F%91%E9%80%81)
 * [拓展消息](https://github.com/youzan/nsqJavaSDK/wiki/Get-started#%E6%8B%93%E5%B1%95%E6%B6%88%E6%81%AF)
-* [异步消息](https://github.com/youzan/nsqJavaSDK/wiki/Get-started#%E5%BC%82%E6%AD%A5%E6%B6%88%E6%81%AF%E5%8F%91%E9%80%81)
 ## 基本生产消费
 基本生产消费的场景下，消费者订阅到指定topic的channel进项消费，生产者想指定topic发送消息。
 ### Producer生产者
@@ -160,24 +159,6 @@ List<byte[]> failedMsgs = producer.publishMulti(msgs, topic, 100);
 ## 拓展消息
 拓展消息使用了youzan nsq中新定义的消息格式，支持在消息中附加json k/v。SDK为生产方和消费方提供了设置/解析拓展内容的接口。
 >该功能需要topic需要拓展消息格式。对不支持拓展消息格式的topic发送拓展消息会收到E_EXT_NOT_SUPPORT的报错。
-
-## 异步消息发送
-SDK 2.4.2支持消息异步发送，异步消息发送方法返回一个CompletableFuture<MessageReceipt>. Receipt中包含消息发送的回执和发送异常(发送失败的情况)
-<pre>
-CompletableFuture<MessageReceipt> future = producer.asyncPublish(msg);
-future.whenComplete((messageReceipt, throwable) -> {
-    if(null != throwable || null != messageReceipt.getNSQException()) {
-            //trouble handling
-    } else {
-            //success call back process    
-    }
-
-});
-</pre>
-
-已实现的异步消息发送的签名：
-> CompletableFuture<MessageReceipt> asyncPublish(Message message) throws NSQException;
-> CompletableFuture<MessageReceipt> asyncPublishMulti(List<byte[]> messages, final Topic topic) throws NSQException;
 
 ### Producer
 通过Message.setJsonHeaderExt()传入一个json格式的map作为拓展消息，并发送。
