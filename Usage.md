@@ -40,7 +40,7 @@ Consumer的消费基于异步，消息被提交给Consumer内部的线程池，�
 1. Rdy
     
     通过`NSQConfig.setRdy(int)`改变rdy，默认的rdy值为(consumer pool size)/(topic partition 总数)。rdy值保证SDK正在处理来自一个分区
-    的消息数不小于rdy。默认的rdy值根据consumer pool size动态调整。
+    的消息数不超过rdy。默认的rdy值根据consumer pool size动态调整。
 
 2. 消费线程数大小
 
